@@ -1,5 +1,8 @@
+# Known issue
+#  MC-259032 "/data produces a positive result for low negative numbers", fixed in 26.1 Snapshot 6 (pack format 99.0).
 # Reminder
 #  The result cannot be reset if the function failed to instantiate.
+#  $(value) will be floored during the process.
 #  Returned value is not as precise as the result value.
 data remove storage cu:io data.digit.lazy_scale.Result
 data modify storage cu:internal dummy set value 0
