@@ -24,6 +24,6 @@ execute unless score #version.compare.Option.identical_suppress_broadcast cu-io 
 execute store result score #version.compare.Result cu-io run function cu:version/compare/_func/examine_input_relation
 execute if score #version.compare.Option.broadcast cu-io matches 0 run return run function cu:version/compare/_return_result
 execute if score #version.compare.Result cu-io matches 1 if score #version.compare.Option.identical_suppress_broadcast cu-io matches 1 run return run function cu:version/compare/_return_result
-function cu:version/compare/_func/broadcast_relation
+function cu:version/compare/_func/broadcast_input_relation
 
 return run function cu:version/compare/_return_result

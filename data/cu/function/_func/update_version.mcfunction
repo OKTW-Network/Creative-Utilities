@@ -1,4 +1,4 @@
-data modify storage cu:io version.Input set value [4,3,0,14]
+data modify storage cu:io version.Input set value [4,3,0,15]
 function cu:version/normalize
 scoreboard players operation #previous_version_x cu-meta = #current_version_x cu-meta
 scoreboard players operation #previous_version_y cu-meta = #current_version_y cu-meta
