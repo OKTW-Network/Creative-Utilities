@@ -1,4 +1,6 @@
 scoreboard players reset #setup_condition cu-meta
-execute if function cu:_func/rearrange_folder_datapack run return run scoreboard players set #setup_condition cu-meta 1
-execute if function cu:_func/rearrange_zip_datapack run return run scoreboard players set #setup_condition cu-meta 1
-return fail
+datapack disable "file/Creative-Utilities"
+datapack disable "file/Creative-Utilities.zip"
+execute store success score #setup_condition cu-meta run datapack enable "file/Creative-Utilities" after "vanilla"
+execute unless score #setup_condition cu-meta matches 1 store success score #setup_condition cu-meta run datapack enable "file/Creative-Utilities.zip" after "vanilla"
+return run scoreboard players get #setup_condition cu-meta

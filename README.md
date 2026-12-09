@@ -19,6 +19,7 @@ Follow the steps to install:
 After v4.2.0 (including), the data pack no longer tries to set up on load; instead, one of the methods must be performed:
 
 - Enter the command `/function cu:try_setup`.
+  - **Does not work in v4.2.0.**
   - Resets the setup condition anyway.
   - Only works with the original file name; won't work if the folder or zip is being renamed.
   - Always being arranged after the "vanilla".
