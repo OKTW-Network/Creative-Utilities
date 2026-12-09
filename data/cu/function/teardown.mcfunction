@@ -1,5 +1,7 @@
 scoreboard players reset #setup_condition cu-meta
+data modify storage cu:meta legacy_version set from storage cu:meta current_version
 
+scoreboard objectives remove cu-meta
 scoreboard objectives remove cu-io
 scoreboard objectives remove cu-alert
 scoreboard objectives remove cu-internal
@@ -13,6 +15,10 @@ scoreboard objectives remove cu-io.player.trigger.input_jump_record
 scoreboard objectives remove cu-io.player.trigger.input_sneak_record
 scoreboard objectives remove cu-io.player.trigger.input_sprint_record
 
+data remove storage cu:meta previous_version_tag
+data remove storage cu:meta previous_version
+data remove storage cu:meta current_version_tag
+data remove storage cu:meta current_version
 # Impossible to remove the root through the command.
 # data remove storage cu:io {}
 # data remove storage cu:internal {}

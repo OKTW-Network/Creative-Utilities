@@ -34,7 +34,7 @@ The teardown command `/function cu:teardown` can clear up and stop part of the f
 
 - Resets the setup condition.
 - Remove most of the scoreboard objectives.
-  - Except `cu-meta`.
+  - Except `cu-meta`, which still adds back every time the data pack is loaded.
 - Remove most of the data storage.
   - **Including world storage and player storage.**
   - Except `cu:meta`.
