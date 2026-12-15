@@ -1,3 +1,10 @@
 data remove storage cu:io data.list.difference.Input
-scoreboard players reset #data.list.difference.index cu-internal
-scoreboard players reset #data.list.difference.input_exist cu-internal
+scoreboard players reset #data.list.difference.Option.mode cu-io
+scoreboard players reset #data.list.difference.Option.ignore_excess cu-io
+scoreboard players reset #data.list.difference.Option.count cu-io
+scoreboard players reset #data.list.difference.counter cu-internal
+scoreboard players reset #data.list.difference.result_identical cu-internal
+scoreboard players reset #data.list.difference.result_different cu-internal
+scoreboard players reset #data.list.difference.result_count cu-internal
+scoreboard players reset #data.list.difference.excess_count cu-internal
+scoreboard players reset #data.list.difference.recur_countdown cu-internal
