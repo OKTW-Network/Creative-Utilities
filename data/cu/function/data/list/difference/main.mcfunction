@@ -3,7 +3,7 @@
 #  The direction of the comparison is always from the list head ([0]) to the tail ([-1]).
 scoreboard players set #data.list.difference.FUNCTION_STAGE cu-io 0
 # Result
-#  absent      : Invalid input or error.
+#  absent      : Invalid input, no matches, or error.
 #  [{...},...] : The result.
 #                 {index:0..}               : The index of this item in the list.
 #                 {diff:0..3}               : The difference in this item.
@@ -42,23 +42,19 @@ scoreboard players set #data.list.difference.result_count cu-internal 0
 scoreboard players set #data.list.difference.FUNCTION_STAGE cu-io 2
 execute store result score #1 cu-internal run data get storage cu:io data.list.difference.Input.1
 execute store result score #2 cu-internal run data get storage cu:io data.list.difference.Input.2
-scoreboard players set #data.list.difference.excess_count cu-internal 0
-execute if score #1 cu-internal > #2 cu-internal run scoreboard players set #data.list.difference.excess_count cu-internal 1
+scoreboard players set #data.list.difference.excess_count cu-internal 1
 execute if score #1 cu-internal < #2 cu-internal run scoreboard players set #data.list.difference.excess_count cu-internal -1
 execute if score #1 cu-internal < #2 cu-internal run scoreboard players operation #1 cu-internal >< #2 cu-internal
 scoreboard players operation #data.list.difference.recur_countdown cu-internal = #2 cu-internal
 scoreboard players operation #1 cu-internal -= #2 cu-internal
 scoreboard players operation #data.list.difference.excess_count cu-internal *= #1 cu-internal
 function cu:data/list/difference/_func/recur_compare
+execute if score #data.list.difference.recur_countdown cu-internal matches 1.. run return run function cu:data/list/difference/_return_result
 
 scoreboard players set #data.list.difference.FUNCTION_STAGE cu-io 3
 execute if score #data.list.difference.excess_count cu-internal matches 0 run return run function cu:data/list/difference/_return_result
 execute if score #data.list.difference.Option.ignore_excess cu-io matches 1 run return run function cu:data/list/difference/_return_result
 execute if score #data.list.difference.result_different cu-internal matches 0 run return run function cu:data/list/difference/_return_result
-execute if function cu:data/list/difference/_func/check_reach_count run return run function cu:data/list/difference/_return_result
-function cu:data/list/difference/_func/recur_consume
-
-scoreboard players set #data.list.difference.FUNCTION_STAGE cu-io 4
 function cu:data/list/difference/_func/recur_result_input_1_excess
 function cu:data/list/difference/_func/recur_result_input_2_excess
 
