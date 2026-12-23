@@ -15,7 +15,7 @@ data modify storage cu:internal dummy set string storage cu:io data.string.easy_
 data modify storage cu:io data.string.easy_join.Option.separator set from storage cu:internal dummy
 # Option.must_not_drop
 #  0   : Silently drop invalid inputs.
-#  1.. : Specify the number of dropped inputs to fail the function.
+#  1.. : Specify the number of dropped inputs required to cause the function to fail.
 execute unless score #data.string.easy_join.Option.must_not_drop cu-io matches 0.. run scoreboard players set #data.string.easy_join.Option.must_not_drop cu-io 0
 
 scoreboard players set #data.string.easy_join.FUNCTION_STAGE cu-io 1

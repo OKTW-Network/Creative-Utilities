@@ -14,7 +14,7 @@ data modify storage cu:io data.easy_convert_to_hexadecimal_uuid.Input set from s
 execute unless data storage cu:io data.easy_convert_to_hexadecimal_uuid.Input[3] run return run function cu:data/easy_convert_to_hexadecimal_uuid/_return_fail
 # Option.hyphenated
 #  0 : Do not apply this option.
-#  1 : Result string representation. Format: "8-4-4-4-12" (numbers means the number of hexadecimal digits).
+#  1 : Resulting in a hyphenated string representation. Format: "8-4-4-4-12" (numbers means the number of hexadecimal digits).
 execute unless score #data.easy_convert_to_hexadecimal_uuid.Option.hyphenated cu-io matches 0..1 run scoreboard players set #data.easy_convert_to_hexadecimal_uuid.Option.hyphenated cu-io 0
 
 scoreboard players set #data.easy_convert_to_hexadecimal_uuid.FUNCTION_STAGE cu-io 1
