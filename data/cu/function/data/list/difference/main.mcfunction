@@ -5,13 +5,13 @@ scoreboard players set #data.list.difference.FUNCTION_STAGE cu-io 0
 # Result
 #  absent      : Invalid input, no matches, or error.
 #  [{...},...] : The result.
-#                 {index:0..}               : The index of this item in the list.
-#                 {diff:0..3}               : The difference in this item.
-#                                              0 : Inputs identical.
-#                                              1 : Inputs are different.
+#                 {index:0..}               : The index position in the list.
+#                 {diff:0..3}               : The difference between these items.
+#                                              0 : Identical.
+#                                              1 : Different.
 #                                              2 : Excess from "Input.1".
 #                                              3 : Excess from "Input.2".
-#                 {value:[<value>,<value>]} : When {diff} is 1, the values from "Input.1" and "Input.2".
+#                 {value:[<value>,<value>]} : When {diff} is 1, a list contains values from "Input.1" and "Input.2".
 #                 {value:<value>}           : When {diff} is 0, 2, or 3, the value of "Input.1" or "Input.2".
 data remove storage cu:io data.list.difference.Result
 execute unless data storage cu:io data.list.difference.Input.1[0] run data modify storage cu:io data.list.difference.Input.1 set value []
