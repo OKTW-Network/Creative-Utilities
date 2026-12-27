@@ -20,8 +20,8 @@ execute unless score #data.list.find.Option.method cu-io matches 0..5 run scoreb
 execute if score #data.list.find.Option.method cu-io matches 2..3 unless data storage cu:io data.list.find.Input.target{} run scoreboard players remove #data.list.find.Option.method cu-io 2
 execute if score #data.list.find.Option.method cu-io matches 4..5 unless data storage cu:io data.list.find.Input.target[{}] run scoreboard players remove #data.list.find.Option.method cu-io 4
 # Option.count
-#  0   : Compares the whole input.
-#  1.. : Specify the least number of matches.
+#  0   : No limitation to the count.
+#  1.. : Specify the maximum number of outputs.
 execute unless score #data.list.find.Option.count cu-io matches 0.. run scoreboard players set #data.list.find.Option.count cu-io 0
 # Option.inverted_match_compound_catches_voided
 #  0 : Do not apply this option.
@@ -34,8 +34,8 @@ execute unless score #data.list.find.Option.match_compound_list_count cu-io matc
 
 scoreboard players set #data.list.find.FUNCTION_STAGE cu-io 1
 scoreboard players set #data.list.find.counter cu-internal 0
-scoreboard players set #data.list.find.success_count cu-internal 0
-function cu:data/list/find/_func/find
+scoreboard players set #data.list.find.result_count cu-internal 0
+function cu:data/list/find/_func/recur
 
 scoreboard players set #data.list.find.FUNCTION_STAGE cu-io -1
 function cu:data/list/find/_reset_function
