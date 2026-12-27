@@ -1,3 +1,4 @@
+#Abandoned, replaced with `broadcast_text_component`.
 scoreboard players set #data.string.broadcast_raw.FUNCTION_STAGE cu-io 0
 # Result
 #  none : Specific position in cu:simulation not loaded, or error.
